@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração · Pedido Fácil · SM Tech</title>
+<meta name="description" content="Teste como o cliente pede pelo cardápio com fotos e pela atendente no WhatsApp.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#e5e7eb;color:#1f2937}
+.app{max-width:440px;margin:0 auto;min-height:100vh;background:#f9fafb;display:flex;flex-direction:column}
+.aviso{background:#111827;color:#fbbf24;font-size:12px;text-align:center;padding:6px}
+.abas{display:flex;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
+.abas button{flex:1;border:0;background:none;padding:12px 4px;font-size:14px;font-weight:600;color:#6b7280;border-bottom:3px solid transparent;position:relative}
+.abas button.on{color:#c2410c;border-color:#c2410c}
+.badge{position:absolute;top:6px;right:14px;background:#dc2626;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}
+.tela{display:none;flex:1;flex-direction:column}.tela.on{display:flex}
+/* cardápio */
+.topo{background:#c2410c;color:#fff;padding:18px 16px}.topo h1{font-size:20px}.topo p{font-size:13px;opacity:.9}
+.cats{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;background:#fff}
+.cats button{border:0;border-radius:20px;padding:6px 14px;background:#f3f4f6;font-size:14px;white-space:nowrap}
+.cats button.on{background:#c2410c;color:#fff}
+.lista{padding:12px 16px 110px;display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border-radius:16px;display:flex;overflow:hidden;box-shadow:0 1px 3px #0001}
+.foto{width:104px;min-height:104px;display:flex;align-items:center;justify-content:center;font-size:52px;flex-shrink:0}
+.info{flex:1;padding:10px 12px;display:flex;flex-direction:column}
+.info h3{font-size:16px}.info p{font-size:13px;color:#6b7280}
+.linha{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:6px}
+.preco{font-weight:700}
+.add{border:0;background:#c2410c;color:#fff;border-radius:20px;padding:6px 14px;font-weight:600}
+.qtd{display:flex;align-items:center;gap:10px}.qtd button{width:30px;height:30px;border-radius:50%;border:0;font-size:18px;background:#f3f4f6}
+.qtd button.mais{background:#c2410c;color:#fff}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid #e5e7eb;padding:10px 14px;display:none}
+.barra button{width:100%;border:0;border-radius:12px;background:#25D366;color:#fff;font-size:16px;font-weight:700;padding:13px}
+.barra small{display:block;text-align:center;color:#9ca3af;font-size:11px;margin-top:4px}
+/* whatsapp */
+.zap-top{background:#075e54;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.zap-top b{display:block;font-size:15px}.zap-top span{font-size:12px;opacity:.85}
+.conversa{flex:1;background:#ece5dd;padding:12px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding-bottom:140px}
+.msg{max-width:82%;padding:7px 10px;border-radius:8px;font-size:14.5px;line-height:1.35;white-space:pre-wrap;box-shadow:0 1px 1px #0001}
+.eu{align-self:flex-end;background:#dcf8c6}.ela{align-self:flex-start;background:#fff}
+.msg a{color:#0b6bcb}
+.msg .ft{font-size:46px;text-align:center;border-radius:8px;padding:14px;margin-bottom:4px}
+.digitando{align-self:flex-start;background:#fff;border-radius:8px;padding:6px 12px;color:#9ca3af;font-size:13px}
+.rodape{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#f0f0f0;padding:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chips button{border:1px solid #075e54;color:#075e54;background:#fff;border-radius:16px;padding:6px 10px;font-size:13px}
+.campo{display:flex;gap:6px}.campo input{flex:1;border:0;border-radius:20px;padding:10px 14px;font-size:15px}
+.campo button{border:0;border-radius:50%;width:42px;height:42px;background:#075e54;color:#fff;font-size:18px}
+/* cozinha */
+.coz{padding:14px;display:flex;flex-direction:column;gap:10px}
+.coz h2{font-size:18px}.vazio{color:#9ca3af;text-align:center;padding:40px 10px}
+.pedido{background:#fff;border-radius:12px;padding:12px;border-left:5px solid #f59e0b;box-shadow:0 1px 3px #0001}
+.pedido.prep{border-color:#3b82f6}.pedido.pronto{border-color:#10b981}
+.pedido b{font-size:16px}.pedido .st{float:right;font-size:12px;font-weight:700}
+.pedido ul{margin:8px 0 8px 18px;font-size:14px}.pedido p{font-size:13px;color:#4b5563}
+.pedido button{margin-top:8px;border:0;border-radius:8px;padding:8px 12px;background:#111827;color:#fff;font-weight:600}
+.cta{margin:16px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;font-size:14px}
+.cta a{display:block;margin-top:8px;text-align:center;background:#25D366;color:#fff;font-weight:700;border-radius:10px;padding:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="aviso">DEMONSTRAÇÃO · loja e pedidos de exemplo, nada é enviado de verdade</div>
+  <div class="abas">
+    <button data-t="cardapio" class="on">📸 Cardápio</button>
+    <button data-t="zap">💬 WhatsApp<span class="badge" id="bz" hidden>1</span></button>
+    <button data-t="cozinha">👨‍🍳 Cozinha<span class="badge" id="bc" hidden>1</span></button>
+  </div>
+
+  <section class="tela on" id="cardapio">
+    <div class="topo"><h1>Lancheria do Bairro</h1><p>Escolha, adicione e envie o pedido pelo WhatsApp</p></div>
+    <div class="cats" id="cats"></div>
+    <div class="lista" id="lista"></div>
+    <div class="barra" id="barra"><button id="enviar"></button><small>Taxa de entrega calculada no WhatsApp</small></div>
+  </section>
+
+  <section class="tela" id="zap">
+    <div class="zap-top"><div class="av">🍔</div><div><b>Lancheria do Bairro</b><span id="status">online</span></div></div>
+    <div class="conversa" id="conversa"></div>
+    <div class="rodape"><div class="chips" id="chips"></div>
+      <form class="campo" id="form"><input id="txt" placeholder="Pergunte algo: tem xis? qual o mais pedido?" autocomplete="off"><button aria-label="Enviar">➤</button></form>
+    </div>
+  </section>
+
+  <section class="tela" id="cozinha">
+    <div class="coz" id="coz"><h2>Tela da cozinha</h2><p class="vazio" id="vazio">Nenhum pedido ainda. Faça um pedido no cardápio para ver ele chegar aqui.</p></div>
+    <div class="cta">Gostou? A SM Tech instala isso no WhatsApp do seu comércio, com o seu cardápio e as suas fotos.
+      <a href="https://wa.me/555591448288?text=Oi%20Bia%2C%20vi%20a%20demonstra%C3%A7%C3%A3o%20do%20Pedido%20F%C3%A1cil%20e%20quero%20saber%20mais">Falar com a Bia da SM Tech</a></div>
+  </section>
+</div>
+
+<script>
+const P=[
+ {id:1,c:'Lanches',n:'Xis Salada',d:'Pão, hambúrguer, queijo, alface, tomate e maionese da casa',v:18,e:'🍔',bg:'#fde68a'},
+ {id:2,c:'Lanches',n:'Xis Bacon',d:'O mais pedido: hambúrguer, queijo e bacon crocante',v:22,e:'🥓',bg:'#fecaca'},
+ {id:3,c:'Lanches',n:'Xis Coração',d:'Coração de galinha na chapa com queijo',v:25,e:'🍢',bg:'#fed7aa'},
+ {id:4,c:'Porções',n:'Batata Frita',d:'Porção média, serve 2 pessoas',v:20,e:'🍟',bg:'#fef3c7'},
+ {id:5,c:'Bebidas',n:'Coca-Cola 2L',d:'Gelada',v:14,e:'🥤',bg:'#e5e7eb'},
+ {id:6,c:'Bebidas',n:'Suco de Laranja',d:'Natural, 500 ml',v:9,e:'🍊',bg:'#ffedd5'}];
+const $=s=>document.querySelector(s), R=v=>'R$ '+v.toFixed(2).replace('.',',');
+let carrinho={}, cat=null, etapa='inicio', ped={}, num=1040;
+
+// abas
+function aba(t){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('on',s.id===t));
+ if(t==='zap')$('#bz').hidden=true; if(t==='cozinha')$('#bc').hidden=true; scrollTo(0,0); fim();}
+document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>aba(b.dataset.t));
+
+// cardápio
+function cats(){const cs=[null,...new Set(P.map(p=>p.c))];
+ $('#cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-c="${c||''}">${c||'Tudo'}</button>`).join('');
+ $('#cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c||null;cats();lista();});}
+function lista(){
+ $('#lista').innerHTML=P.filter(p=>!cat||p.c===cat).map(p=>`<div class="item"><div class="foto" style="background:${p.bg}">${p.e}</div>
+  <div class="info"><h3>${p.n}</h3><p>${p.d}</p><div class="linha"><span class="preco">${R(p.v)}</span>
+  ${carrinho[p.id]?`<div class="qtd"><button data-m="${p.id}">−</button><b>${carrinho[p.id]}</b><button class="mais" data-p="${p.id}">+</button></div>`:`<button class="add" data-p="${p.id}">Adicionar</button>`}
+  </div></div></div>`).join('');
+ $('#lista').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>muda(+b.dataset.p,1));
+ $('#lista').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>muda(+b.dataset.m,-1));
+ const itens=P.filter(p=>carrinho[p.id]), tot=itens.reduce((s,p)=>s+p.v*carrinho[p.id],0);
+ $('#barra').style.display=itens.length?'block':'none'; $('#enviar').textContent='Enviar pedido · '+R(tot);}
+function muda(id,d){carrinho[id]=Math.max(0,(carrinho[id]||0)+d); if(!carrinho[id])delete carrinho[id]; lista();}
+
+// whatsapp
+function fim(){const c=$('#conversa'); c.scrollTop=c.scrollHeight; window.scrollTo(0,document.body.scrollHeight);}
+function eu(t){const m=document.createElement('div');m.className='msg eu';m.textContent=t;$('#conversa').append(m);fim();}
+const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+async function ela(t,foto){chips([]);const d=document.createElement('div');d.className='digitando';d.textContent='digitando...';
+ $('#conversa').append(d);$('#status').textContent='digitando...';fim();await esperar(Math.min(700+t.length*12,1800));d.remove();$('#status').textContent='online';
+ const m=document.createElement('div');m.className='msg ela';
+ m.innerHTML=(foto?`<div class="ft" style="background:${foto.bg}">${foto.e}</div>`:'')+t.replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/(https?:\/\/\S+)/g,'<a href="#" onclick="aba(\'cardapio\');return false">$1</a>');
+ $('#conversa').append(m);fim(); if(!$('#zap').classList.contains('on'))$('#bz').hidden=false;}
+function chips(l){$('#chips').innerHTML='';l.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>responde(t);$('#chips').append(b);});}
+
+async function boasVindas(){await ela('👋 Oi! Aqui é da *Lancheria do Bairro*, que bom te ver por aqui 😊\n\n📸 Veja o cardápio com fotos e monte seu pedido:\nhttps://elrofs0.github.io/smtech/demo\n\nOu me pergunte o que quiser sobre o cardápio.');
+ chips(['Tem xis?','Qual o mais pedido?','Até que horas entrega?']);}
+
+const itensTxt=()=>P.filter(p=>carrinho[p.id]).map(p=>`${carrinho[p.id]}x ${p.n} — ${R(p.v*carrinho[p.id])}`).join('\n');
+const sub=()=>P.reduce((s,p)=>s+(carrinho[p.id]||0)*p.v,0);
+
+$('#enviar').onclick=async()=>{aba('zap');ped={itens:itensTxt(),sub:sub()};
+ eu(`Oi! Quero fazer este pedido:\n\n${ped.itens}\n\nSubtotal: ${R(ped.sub)}`);
+ etapa='end';await ela(`😋 Recebi seu pedido!\n\n${ped.itens}\n\nSubtotal: *${R(ped.sub)}*`);
+ await ela('📍 Onde vamos entregar? Pode mandar a localização ou digitar rua, número e bairro.');chips(['Rua Andradas, 1200 - Centro','📍 Enviar localização']);};
+
+async function responde(t){eu(t);const l=t.toLowerCase();
+ if(etapa==='end'){ped.end=t.startsWith('📍')?'Localização enviada (Camobi)':t;etapa='nome';
+  await ela('🛵 Entrega: *R$ 6,00* (2,3 km)');await ela('🙋 Qual o seu nome?');chips(['Ana','Carlos']);return;}
+ if(etapa==='nome'){ped.nome=t;etapa='pag';await ela(`Prazer, ${t}! 💰 Total do pedido: *${R(ped.sub+6)}* (inclui entrega R$ 6,00)\n\nComo vai pagar?`);chips(['Dinheiro','Cartão na entrega','Pix']);return;}
+ if(etapa==='pag'){ped.pag=t;etapa='conf';await ela(`📝 *Confira seu pedido*\n\n${ped.itens}\nEntrega — R$ 6,00\n\n*Total: ${R(ped.sub+6)}*\n\n👤 ${ped.nome}\n📍 ${ped.end}\n💳 ${t}`);chips(['Confirmar pedido','Cancelar']);return;}
+ if(etapa==='conf'){if(l.startsWith('cancel')){etapa='inicio';await ela('❌ Pedido cancelado. Quando quiser, é só chamar 😉');return;}
+  etapa='inicio';num++;await ela(`✅ *Pedido recebido!*\n\n📦 Código: *LB${num}*\n💰 Total: ${R(ped.sub+6)}\n\nTe aviso aqui quando sair para entrega. Obrigado! 😊`);
+  if(ped.pag==='Pix')await ela('💠 Pague com Pix: copie o código da próxima mensagem no app do seu banco.\n\n(na demonstração o código não aparece)');
+  cozinha();carrinho={};lista();return;}
+ // conversa livre (na loja real, quem responde é a IA usando só o cardápio)
+ const p=n=>P.find(x=>x.n===n);
+ if(/mais pedido|recomenda|sugest|melhor/.test(l)){await ela('O campeão aqui é o *Xis Bacon*, R$ 22 🥓 Vai bem com uma batata frita!',p('Xis Bacon'));}
+ else if(/bacon/.test(l)){await ela('Tem sim! *Xis Bacon* por R$ 22, com bacon crocante 😋',p('Xis Bacon'));}
+ else if(/xis|lanche|hamb/.test(l)){await ela('Tem sim! 😋 *Xis Salada* R$ 18, *Xis Bacon* R$ 22 e *Xis Coração* R$ 25. O mais pedido é o bacon:',p('Xis Bacon'));}
+ else if(/batata|porç/.test(l)){await ela('Tem *Batata Frita*, porção média que serve 2, por R$ 20 🍟',p('Batata Frita'));}
+ else if(/coca|refri|bebida|suco/.test(l)){await ela('Bebidas: *Coca-Cola 2L* R$ 14 e *Suco de Laranja* natural R$ 9 🥤');}
+ else if(/hora|abre|fecha|entrega/.test(l)){await ela('Essa informação eu confirmo com a loja pra não te passar errado 😉 Se quiser, digite *atendente* que alguém responde.');}
+ else if(/atendente|pessoa|humano/.test(l)){await ela('🙋 Certo! Uma pessoa da loja vai falar com você por aqui em instantes.');}
+ else {await ela('Hmm, isso eu não achei no cardápio 🤔 Dá uma olhada nas fotos e monte seu pedido:\nhttps://elrofs0.github.io/smtech/demo');}
+ chips(['Quero pedir','Tem batata?','Tem refri?']);}
+
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#txt').value.trim();if(!t)return;$('#txt').value='';
+ if(t==='Quero pedir'){eu(t);aba('cardapio');return;} responde(t);};
+const resp0=responde; responde=t=>t==='Quero pedir'?(eu(t),ela('Show! Abre o cardápio com fotos, escolhe e aperta enviar 👇\nhttps://elrofs0.github.io/smtech/demo')):resp0(t);
+
+// cozinha
+function cozinha(){$('#vazio')?.remove();const d=document.createElement('div');d.className='pedido';
+ const h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ d.innerHTML=`<span class="st">🟡 NOVO</span><b>LB${num} · ${ped.nome}</b><ul>${ped.itens.split('\n').map(i=>`<li>${i}</li>`).join('')}</ul>
+ <p>📍 ${ped.end}<br>💳 ${ped.pag} · Total ${R(ped.sub+6)}<br>🕒 ${h}</p><button>Começar preparo</button>`;
+ const b=d.querySelector('button'),st=d.querySelector('.st');
+ b.onclick=()=>{if(!d.classList.contains('prep')){d.classList.add('prep');st.textContent='🔵 PREPARANDO';b.textContent='Pedido pronto';}
+  else{d.classList.add('pronto');st.textContent='🟢 PRONTO';b.remove();ela(`🛵 ${ped.nome}, seu pedido *LB${num}* saiu para entrega!`);}};
+ $('#coz h2').after(d);$('#bc').hidden=false;}
+
+cats();lista();boasVindas();
+</script>
+</body>
+</html>
