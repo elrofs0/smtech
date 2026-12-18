@@ -11,9 +11,9 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#
 .app{max-width:440px;margin:0 auto;min-height:100vh;background:#f9fafb;display:flex;flex-direction:column}
 .aviso{background:#111827;color:#fbbf24;font-size:12px;text-align:center;padding:6px}
 .abas{display:flex;background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:5}
-.abas button{flex:1;border:0;background:none;padding:12px 4px;font-size:14px;font-weight:600;color:#6b7280;border-bottom:3px solid transparent;position:relative}
+.abas button{flex:1;border:0;background:none;padding:12px 2px;font-size:13px;font-weight:600;color:#6b7280;border-bottom:3px solid transparent;position:relative}
 .abas button.on{color:#c2410c;border-color:#c2410c}
-.badge{position:absolute;top:6px;right:14px;background:#dc2626;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}
+.badge{position:absolute;top:4px;right:4px;background:#dc2626;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}
 .tela{display:none;flex:1;flex-direction:column}.tela.on{display:flex}
 /* cardápio */
 .topo{background:#c2410c;color:#fff;padding:18px 16px}.topo h1{font-size:20px}.topo p{font-size:13px;opacity:.9}
@@ -67,6 +67,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#
     <button data-t="cardapio" class="on">📸 Cardápio</button>
     <button data-t="zap">💬 WhatsApp<span class="badge" id="bz" hidden>1</span></button>
     <button data-t="cozinha">👨‍🍳 Cozinha<span class="badge" id="bc" hidden>1</span></button>
+    <button data-t="moto">🏍️ Motoboy<span class="badge" id="bm" hidden>1</span></button>
   </div>
 
   <section class="tela on" id="cardapio">
@@ -82,6 +83,12 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#
     <div class="rodape"><div class="chips" id="chips"></div>
       <form class="campo" id="form"><input id="txt" placeholder="Pergunte algo: tem xis? qual o mais pedido?" autocomplete="off"><button aria-label="Enviar">➤</button></form>
     </div>
+  </section>
+
+  <section class="tela" id="moto">
+    <div class="zap-top"><div class="av">🏍️</div><div><b>WhatsApp do motoboy · <span id="mnome">Rafa</span></b><span>mensagens enviadas pela loja</span></div></div>
+    <div class="conversa" id="mconversa"><div class="msg ela" style="align-self:center;background:#fff8c5;font-size:13px">O motoboy recebe as entregas no WhatsApp dele, sem instalar nada. Marque um pedido como pronto na Cozinha.</div></div>
+    <div class="rodape"><div class="chips" id="mchips"></div></div>
   </section>
 
   <section class="tela" id="cozinha">
@@ -105,7 +112,7 @@ let carrinho={}, cat=null, etapa='inicio', ped={}, num=1040;
 // abas
 function aba(t){document.querySelectorAll('.abas button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('on',s.id===t));
- if(t==='zap')$('#bz').hidden=true; if(t==='cozinha')$('#bc').hidden=true; scrollTo(0,0); fim();}
+ if(t==='zap')$('#bz').hidden=true; if(t==='cozinha')$('#bc').hidden=true; if(t==='moto')$('#bm').hidden=true; scrollTo(0,0); fim();}
 document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>aba(b.dataset.t));
 
 // cardápio
@@ -124,7 +131,7 @@ function lista(){
 function muda(id,d){carrinho[id]=Math.max(0,(carrinho[id]||0)+d); if(!carrinho[id])delete carrinho[id]; lista();}
 
 // whatsapp
-function fim(){const c=$('#conversa'); c.scrollTop=c.scrollHeight; window.scrollTo(0,document.body.scrollHeight);}
+function fim(){for(const c of document.querySelectorAll('.conversa'))c.scrollTop=c.scrollHeight; window.scrollTo(0,document.body.scrollHeight);}
 function eu(t){const m=document.createElement('div');m.className='msg eu';m.textContent=t;$('#conversa').append(m);fim();}
 const esperar=ms=>new Promise(r=>setTimeout(r,ms));
 async function ela(t,foto){chips([]);const d=document.createElement('div');d.className='digitando';d.textContent='digitando...';
@@ -177,8 +184,28 @@ function cozinha(){$('#vazio')?.remove();const d=document.createElement('div');d
  <p>📍 ${ped.end}<br>💳 ${ped.pag} · Total ${R(ped.sub+6)}<br>🕒 ${h}</p><button>Começar preparo</button>`;
  const b=d.querySelector('button'),st=d.querySelector('.st');
  b.onclick=()=>{if(!d.classList.contains('prep')){d.classList.add('prep');st.textContent='🔵 PREPARANDO';b.textContent='Pedido pronto';}
-  else{d.classList.add('pronto');st.textContent='🟢 PRONTO';b.remove();ela(`🛵 ${ped.nome}, seu pedido *LB${num}* saiu para entrega!`);}};
+  else{d.classList.add('pronto');st.textContent='🟢 PRONTO · chamando motoboy';b.remove();ped.card=st;oferta();}};
  $('#coz h2').after(d);$('#bc').hidden=false;}
+
+// motoboy
+const motos=['Rafa','Jorge']; let mi=0;
+function mmsg(txt,quem){const m=document.createElement('div');m.className='msg '+quem;m.innerHTML=txt.replace(/\*(.+?)\*/g,'<b>$1</b>');$('#mconversa').append(m);fim();
+ if(quem==='ela'&&!$('#moto').classList.contains('on'))$('#bm').hidden=false;}
+function mchips(l){$('#mchips').innerHTML='';l.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{mchips([]);mmsg(t,'eu');setTimeout(f,700);};$('#mchips').append(b);});}
+function oferta(){$('#mnome').textContent=motos[mi];
+ const cobrar=ped.pag==='Pix'?'💠 Pago por Pix direto à loja — *NÃO cobrar* do cliente':`💵 Cobrar do cliente: *${R(ped.sub+6)}* (${ped.pag==='Dinheiro'?'dinheiro':'cartão/maquininha'})`;
+ mmsg(`🏍️ *Nova Entrega!* (para ${motos[mi]})\n\n📍 Rota: ${ped.end}\n💰 Sua corrida: R$ 6,00\n${cobrar}\n📦 Código: LB${num}\n\nResponda *ACEITAR* ou *RECUSAR*.\n⏱️ Sem resposta em 3 minutos, passa para outro entregador.`,'ela');
+ ped.card.textContent=`🟢 PRONTO · oferecido a ${motos[mi]}`;
+ mchips([['ACEITAR',aceitou],['RECUSAR',recusou]]);}
+function recusou(){mmsg(`Ok! A entrega LB${num} foi passada para outro entregador.`,'ela');
+ if(mi<motos.length-1){mi++;setTimeout(()=>{mmsg('— agora no WhatsApp do '+motos[mi]+' —','ela');oferta();},900);}
+ else{ped.card.textContent='🟠 Sem motoboy livre · enviado à MotoFácil';mmsg('Nenhum motoboy da loja livre: a entrega foi enviada para a MotoFácil.','ela');}}
+function aceitou(){ped.card.textContent=`🔵 SAIU · ${motos[mi]} a caminho`;
+ mmsg(`✅ Entrega LB${num} é sua! Leve para: ${ped.end}\n\n📍 Compartilhe sua localização em tempo real para o cliente acompanhar.`,'ela');
+ ela(`🛵 ${ped.nome}, seu pedido *LB${num}* saiu para entrega com o ${motos[mi]}!\n\nAcompanhe no mapa: https://elrofs0.github.io/smtech/demo`);
+ mchips([['📍 Compartilhar localização',()=>{mmsg('Localização recebida, o cliente já vê você no mapa 👍','ela');mchips([['entregue',entregue]]);}]]);}
+function entregue(){ped.card.textContent='✅ ENTREGUE';mmsg(`🎉 Entrega LB${num} finalizada. Valeu, ${motos[mi]}!`,'ela');
+ ela(`✅ Pedido *LB${num}* entregue. Bom apetite, ${ped.nome}! 😋`);mi=0;}
 
 cats();lista();boasVindas();
 </script>
