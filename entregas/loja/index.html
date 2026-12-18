@@ -150,5 +150,6 @@ Quando entregar, toque aqui: link</div></div>
 <footer>
   <div class="w">SM Tech · Tecnologia para o comércio de Santa Maria · WhatsApp (55) 9144-8288 · <a href="../">elrofs0.github.io/smtech</a></div>
 </footer>
+<script>/* ?ind=nome: quem indicou vai junto na mensagem do WhatsApp */const ind=new URLSearchParams(location.search).get("ind");if(ind)document.querySelectorAll("a[href*=\"wa.me\"]").forEach(a=>a.href+=encodeURIComponent(" (indicação: "+ind.slice(0,30)+")"));</script>
 </body>
 </html>
