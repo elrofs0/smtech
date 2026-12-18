@@ -46,6 +46,9 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:14px}
 .preco ul{text-align:left;margin:18px 0;padding-left:22px}
 .preco li{margin:6px 0}
 .preco .btn{margin-top:8px}
+.bump{text-align:left;background:#fff8e6;border:2px dashed #f0b429;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.bump input{transform:scale(1.4);margin-right:6px}
+.total{font-size:20px;margin-top:14px}
 details{background:#fff;border:1px solid #e2e7f0;border-radius:12px;padding:16px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
 details p{color:var(--cinza);margin-top:8px}
@@ -78,7 +81,7 @@ footer a{color:#fff}
       <div class="card"><h3>Google Maps arrumado</h3><p>Horário, fotos, telefone e descrição certos. Toda avaliação nova recebe resposta.</p></div>
       <div class="card"><h3>Promoção do dia</h3><p>Mandou a promoção pelo WhatsApp, ela vira post no mesmo dia.</p></div>
       <div class="card"><h3>Resumo do mês</h3><p>Quantas pessoas viram seus posts e quantas ligaram ou pediram rota pelo Google.</p></div>
-      <div class="card"><h3>Atendente no WhatsApp</h3><p>Opcional: uma atendente virtual que responde seus clientes 24h e anota pedidos. Mais R$ 97 por mês.</p></div>
+      <div class="card"><h3>Extras opcionais</h3><p><b>Pedido Fácil:</b> atendente virtual que anota pedidos no seu WhatsApp 24h. <b>Anúncios Turbo:</b> campanha mensal no Instagram e no Facebook. R$ 97 por mês cada.</p></div>
     </div>
   </div>
 </section>
@@ -122,7 +125,10 @@ footer a{color:#fff}
         <li>Resumo no fim do mês</li>
       </ul>
       <p style="font-size:15px;color:var(--cinza)">Preço de fundador: os 5 primeiros clientes ficam com R$ 150 enquanto continuarem. Depois o plano passa a R$ 197.</p>
-      <a class="btn" href="https://wa.me/555591448288?text=Oi%20Bia%2C%20quero%20contratar%20o%20Perfil%20em%20Dia%20da%20SM%20Tech" data-pagar>Contratar agora</a>
+      <div class="bump"><label><input type="checkbox" data-extra="Anúncios Turbo" data-valor="97"> <b>+ Anúncios Turbo (R$ 97/mês):</b> a SM Tech cria e cuida de 1 campanha de anúncios por mês no Instagram e no Facebook, para o seu bairro. A verba do anúncio é paga à parte, direto ao Facebook, no valor que você escolher.</label></div>
+      <div class="bump"><label><input type="checkbox" data-extra="Pedido Fácil" data-valor="97"> <b>+ Pedido Fácil (R$ 97/mês):</b> atendente virtual no WhatsApp do seu comércio. Responde 24h, monta o pedido com o seu cardápio, soma a taxa de entrega e manda o resumo pronto pra cozinha.</label></div>
+      <p class="total">Total: <b id="total">R$ 150</b>/mês</p>
+      <a class="btn" id="contratar" href="https://wa.me/555591448288?text=Oi%20Bia%2C%20quero%20contratar%20o%20Perfil%20em%20Dia%20da%20SM%20Tech" data-pagar>Contratar agora</a>
       <p class="nota" style="color:var(--cinza)">Sem fidelidade. Cancela avisando com 1 semana.</p>
     </div>
   </div>
@@ -155,5 +161,12 @@ footer a{color:#fff}
   </div>
 </footer>
 <a class="zap" href="https://wa.me/555591448288?text=Oi%20Bia%2C%20vim%20pelo%20site%20da%20SM%20Tech">WhatsApp</a>
+<script>
+const caixas=[...document.querySelectorAll('[data-extra]')],btn=document.getElementById('contratar');
+function atualiza(){const ex=caixas.filter(c=>c.checked);const tot=150+ex.reduce((s,c)=>s+ +c.dataset.valor,0);
+document.getElementById('total').textContent='R$ '+tot;
+btn.href='https://wa.me/555591448288?text='+encodeURIComponent('Oi Bia, quero contratar o Perfil em Dia da SM Tech'+(ex.length?' + '+ex.map(c=>c.dataset.extra).join(' + '):'')+' (total R$ '+tot+'/mês)');}
+caixas.forEach(c=>c.addEventListener('change',atualiza));
+</script>
 </body>
 </html>
