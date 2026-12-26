@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tele em Dia para comércios | Pedidos e entregas organizados · SM Tech</title>
-<meta name="description" content="Cardápio com QR code, fila com senha, painel da loja e chamada do entregador. Para trailers, lancherias, mercados, ferragens e outros comércios de Santa Maria. R$ 200 de implantação + R$ 55 por mês.">
+<meta name="description" content="Cardápio com QR code, fila com senha, painel da loja e chamada do entregador. Para trailers, lancherias, mercados, ferragens e outros comércios de Santa Maria. Completo: R$ 200 de implantação + R$ 55 por mês. Também só as entregas.">
 <meta property="og:title" content="Tele em Dia: pedidos e entregas organizados no seu comércio">
 <meta property="og:description" content="Funciona online e no WhatsApp. Veja em vídeo: o cliente pede pelo celular, a loja recebe na hora e o entregador é chamado em 30 segundos.">
 <meta property="og:image" content="https://elrofs0.github.io/smtech/comercios/videos/1-pedido-qr-code.jpg">
@@ -95,6 +95,18 @@ h2{font-size:clamp(28px,3.6vw,40px);font-weight:900}
 .oferta .grande{font-size:clamp(30px,4vw,44px);font-weight:900;font-stretch:115%;color:var(--ambar);margin-top:10px;line-height:1.05}
 .oferta p{color:#C9D1DC;margin-top:10px;font-size:17px}
 
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;align-items:stretch}
+.plano{border:1.5px solid var(--linha);border-radius:24px;padding:30px;display:flex;flex-direction:column;box-shadow:var(--sombra);background:#fff}
+.plano.escuro{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.plano h3{font-size:28px;font-weight:900;margin-top:2px}
+.plano .grande{font-size:clamp(28px,3.4vw,38px);font-weight:900;font-stretch:115%;margin-top:12px;line-height:1.05;color:var(--tinta)}
+.plano.escuro .grande{color:var(--ambar)}
+.plano .mini{color:var(--mudo);font-size:16px;margin-top:8px}.plano.escuro .mini{color:#C9D1DC}
+.plano ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.plano li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--linha);font-size:16px}
+.plano.escuro li{border-color:rgba(255,255,255,.1);color:#DCE2EA}
+.plano li::before{content:"✓";position:absolute;left:4px;color:#B7791F;font-weight:900}.plano.escuro li::before{color:var(--ambar)}
+.plano .bt{width:100%}
 .faq{max-width:780px;margin-top:26px}
 details{border-bottom:1px solid var(--linha);padding:18px 0}
 summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
@@ -109,7 +121,7 @@ footer a{color:#fff}
 .fixo .bt{width:100%}
 
 @media (max-width:880px){
-  .heroi,.demo,.demo:nth-of-type(even),.oferta,.teste,.duas{grid-template-columns:1fr}
+  .heroi,.demo,.demo:nth-of-type(even),.oferta,.teste,.duas,.planos{grid-template-columns:1fr}
   .demo:nth-of-type(even) .txt{order:0}
   .demo{gap:22px;margin-top:52px}
   header{padding-bottom:70px}nav{margin-bottom:34px}
@@ -129,7 +141,7 @@ footer a{color:#fff}
         <a class="bt zap" href="https://wa.me/555591448288?text=Oi%2C%20vi%20os%20v%C3%ADdeos%20e%20quero%20o%20Tele%20em%20Dia%20no%20meu%20com%C3%A9rcio">Quero no meu comércio</a>
         <a class="bt claro" href="#videos">Ver como funciona</a>
       </div>
-      <p class="prova"><b style="color:#fff">R$ 200 de implantação + R$ 55 por mês</b>, sem fidelidade.<br>Os vídeos abaixo são gravações da tela do sistema funcionando, com dados de exemplo.</p>
+      <p class="prova"><b style="color:#fff">Completo: R$ 200 de implantação + R$ 55 por mês.</b> Já tem cardápio? Tem também <a href="#planos" style="color:#fff">só as entregas</a>.<br>Os vídeos abaixo são gravações da tela do sistema funcionando, com dados de exemplo.</p>
     </div>
     <div>
       <div class="tela"><video src="videos/1-pedido-qr-code.mp4" poster="videos/1-pedido-qr-code.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: cliente pedindo pelo QR code e a loja recebendo no painel"></video></div>
@@ -180,7 +192,7 @@ footer a{color:#fff}
 
   <div class="demo">
     <div class="txt"><span class="num">3</span><h3>Chamar o entregador e fazer o acerto</h3><p class="para">Loja com entregador fixo ou tele parceira</p>
-      <ul><li>A loja chama a entrega em 30 segundos</li><li>O valor sai pela distância, com a sua tarifa</li><li>O entregador aceita, sai e confirma com um toque</li><li>A loja acompanha ao vivo e o acerto do dia sai pronto</li></ul></div>
+      <ul><li>A loja chama a entrega em 30 segundos</li><li>O valor sai pela distância, com a sua tarifa</li><li>O entregador aceita, sai e confirma com um toque</li><li>A loja acompanha ao vivo e o acerto do dia sai pronto</li></ul><p class="para" style="margin-top:14px">Já tem cardápio ou sistema? Dá para contratar só esta parte.</p></div>
     <div><div class="tela"><video src="videos/3-chamar-entregador.mp4" poster="videos/3-chamar-entregador.jpg" controls playsinline preload="none" muted></video></div></div>
   </div>
 
@@ -213,25 +225,39 @@ footer a{color:#fff}
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
-  <div class="oferta">
-    <div>
-      <p class="k" style="color:var(--ambar)">Para o seu comércio</p>
-      <h2>Pedidos organizados, do jeito do seu comércio</h2>
+<section id="planos"><div class="w">
+  <p class="k">Planos</p>
+  <h2>Escolha o que o seu comércio precisa</h2>
+  <p class="lead">Sem fidelidade nos dois. A instalação e o suporte são pelo WhatsApp.</p>
+  <div class="planos">
+    <div class="plano escuro">
+      <p class="k" style="color:var(--ambar)">Completo</p>
+      <h3>Pedidos e entregas</h3>
       <p class="grande">R$ 200 + R$ 55/mês</p>
-      <p>R$ 200 de implantação, pagos uma vez, e R$ 55 por mês de manutenção. Sem fidelidade.</p>
-      <div class="acoes"><a class="bt zap" href="https://wa.me/555591448288?text=Oi%2C%20vi%20os%20v%C3%ADdeos%20e%20quero%20o%20Tele%20em%20Dia%20no%20meu%20com%C3%A9rcio">Quero no meu comércio</a></div>
+      <p class="mini">R$ 200 de implantação, pagos uma vez, e R$ 55 por mês de manutenção.</p>
+      <ul>
+        <li>Cardápio ou catálogo com QR code</li>
+        <li>Fila com senha e página para o cliente acompanhar</li>
+        <li>Painel de pedidos com aviso de pedido novo</li>
+        <li>Pedido pronto também no WhatsApp da loja</li>
+        <li>Chamada do entregador e acerto do dia</li>
+      </ul>
+      <a class="bt zap" href="https://wa.me/555591448288?text=Oi%2C%20vi%20os%20v%C3%ADdeos%20e%20quero%20o%20Tele%20em%20Dia%20no%20meu%20com%C3%A9rcio">Quero o completo</a>
     </div>
-    <ul>
-      <li>Cardápio ou catálogo com QR code</li>
-      <li>Fila com senha e página para o cliente acompanhar</li>
-      <li>Painel de pedidos com aviso de pedido novo</li>
-      <li>Pedido pronto também no WhatsApp da loja</li>
-      <li>Chamada do entregador com valor pela distância</li>
-      <li>Acerto do dia com cada entregador</li>
-      <li>Instalação e suporte pelo WhatsApp</li>
-      <li>Sem fidelidade</li>
-    </ul>
+    <div class="plano">
+      <p class="k">Só as entregas</p>
+      <h3>Tele em Dia</h3>
+      <p class="grande">Valor a combinar</p>
+      <p class="mini">Para quem já tem cardápio ou sistema de pedidos e só precisa organizar as teles.</p>
+      <ul>
+        <li>Chamar o entregador em 30 segundos</li>
+        <li>Mensagem pronta no WhatsApp de cada entregador</li>
+        <li>Valor da entrega pela distância</li>
+        <li>Painel ao vivo: quem aceitou, quem saiu, o que foi entregue</li>
+        <li>Acerto do dia com cada entregador</li>
+      </ul>
+      <a class="bt escuro" href="https://wa.me/555591448288?text=Oi%2C%20j%C3%A1%20tenho%20card%C3%A1pio%20e%20quero%20s%C3%B3%20o%20Tele%20em%20Dia%20para%20as%20entregas">Quero só as entregas</a>
+    </div>
   </div>
 </div></section>
 
@@ -242,9 +268,10 @@ footer a{color:#fff}
     <details><summary>Precisa instalar aplicativo?</summary><p>Não. O cliente abre o cardápio pela câmera ou por um link. A loja usa o painel no navegador do celular, do tablet ou do computador.</p></details>
     <details><summary>Como o cliente paga?</summary><p>Do jeito que você já recebe: Pix, cartão ou dinheiro, no balcão ou na entrega. O cliente escolhe a forma de pagamento no pedido e pode pedir troco.</p></details>
     <details><summary>O pedido chega no WhatsApp?</summary><p>No pedido para entrega, a mensagem vai pronta para o WhatsApp da loja, com itens, total, endereço e pagamento. E o pedido aparece no painel ao mesmo tempo.</p></details>
+    <details><summary>Já tenho cardápio ou sistema de pedidos. Serve?</summary><p>Serve. Você pode contratar só o Tele em Dia: a loja chama o entregador, a mensagem vai pronta no WhatsApp dele e você controla as teles e o acerto do dia.</p></details>
     <details><summary>Tenho entregador fixo. Funciona?</summary><p>Funciona. A loja chama a entrega, o entregador recebe no celular e confirma com um toque. No fim do dia, o acerto mostra quanto a loja deve a cada um.</p></details>
     <details><summary>Não vendo lanche. Serve para mim?</summary><p>Serve para mercado, ferragem, pet shop e outros comércios que recebem pedidos. A gente troca os produtos e os nomes das etapas para o seu tipo de negócio.</p></details>
-    <details><summary>Quanto custa?</summary><p>R$ 200 de implantação, pagos uma vez, para montar o cardápio com os seus produtos e deixar tudo funcionando. Depois, R$ 55 por mês de manutenção e suporte pelo WhatsApp.</p></details>
+    <details><summary>Quanto custa?</summary><p>No plano completo, R$ 200 de implantação, pagos uma vez, para montar o cardápio com os seus produtos e deixar tudo funcionando, e depois R$ 55 por mês de manutenção e suporte pelo WhatsApp. Só as entregas, para quem já tem cardápio ou sistema, tem valor a combinar.</p></details>
     <details><summary>Tem fidelidade?</summary><p>Não. Se um dia não fizer mais sentido para o seu comércio, é só parar.</p></details>
   </div>
 </div></section>
